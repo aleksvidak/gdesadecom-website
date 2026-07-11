@@ -1,14 +1,8 @@
 import Image from 'next/image'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
-import ActivityCard from '@/components/ActivityCard'
-import { getPublishedActivities } from '@/lib/supabase'
 
-export const revalidate = 3600 // Revalidate every hour
-
-export default async function HomePage() {
-  const activities = await getPublishedActivities(12)
-
+export default function HomePage() {
   return (
     <>
       <Header />
@@ -53,25 +47,8 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Activity Catalog */}
-      {activities.length > 0 && (
-        <section className="bg-white py-20 px-8">
-          <div className="max-w-[1100px] mx-auto">
-            <h2 className="font-extrabold text-3xl mb-2 text-center">Aktivnosti za decu</h2>
-            <p className="text-center text-[#666] mb-12">
-              Pronađite savršenu aktivnost za vaše dete
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {activities.map((activity) => (
-                <ActivityCard key={activity.id} activity={activity} />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
       {/* Features */}
-      <section className={`${activities.length === 0 ? 'bg-white' : ''} py-24 px-8`}>
+      <section className="bg-white py-24 px-8">
         <div className="max-w-[900px] mx-auto">
           <h2 className="font-extrabold text-3xl mb-12 text-center">Šta možete da pronađete</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
