@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["7HAGT68W2W.rs.gdesadecom.igraliste"],
+        "components": [
+          { "/": "/activity/*", "comment": "Activity details share links" },
+          { "/": "/organizer/*", "comment": "Organizer page share links" }
+        ]
+      }
+    ]
+  }
+}
