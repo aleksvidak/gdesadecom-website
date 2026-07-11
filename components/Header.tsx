@@ -7,9 +7,6 @@ export default function Header() {
         Gde sa decom?
       </Link>
       <div className="flex items-center gap-6">
-        <Link href="/aktivnosti" className="text-[#666] text-sm hover:text-[#1a1a1a] transition-colors">
-          Aktivnosti
-        </Link>
         <Link href="/privacy" className="text-[#666] text-sm hover:text-[#1a1a1a] transition-colors">
           Privatnost
         </Link>
