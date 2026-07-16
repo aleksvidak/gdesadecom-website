@@ -1,11 +1,13 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import localFont from 'next/font/local'
 import Script from 'next/script'
 import './globals.css'
 
-const inter = Inter({
-  subsets: ['latin-ext'],
-  variable: '--font-inter',
+const dmSans = localFont({
+  src: './fonts/DMSans.ttf',
+  variable: '--font-dm-sans',
+  weight: '100 900',
+  style: 'normal',
   display: 'swap',
 })
 
@@ -37,10 +39,10 @@ export const metadata: Metadata = {
       'Pronađite najbolja igrališta, radionice i događaje za decu.',
     images: [
       {
-        url: '/screenshots/app_map_v3.png',
-        width: 1200,
-        height: 630,
-        alt: 'Gde sa decom? — Platforma za dečije aktivnosti u Srbiji',
+        url: '/images/family-discovery-illustration.webp',
+        width: 1672,
+        height: 941,
+        alt: 'Gde sa decom? — ideje za dečije aktivnosti u Srbiji',
       },
     ],
   },
@@ -49,7 +51,7 @@ export const metadata: Metadata = {
     title: 'Gde sa decom? — Aktivnosti za decu u Srbiji',
     description:
       'Pronađite najbolja igrališta, radionice i događaje za decu.',
-    images: ['/screenshots/app_map_v3.png'],
+    images: ['/images/family-discovery-illustration.webp'],
   },
   robots: {
     index: true,
@@ -82,7 +84,7 @@ export default function RootLayout({
           `}
         </Script>
       </head>
-      <body className={`${inter.variable} font-sans bg-warm text-ink antialiased leading-relaxed`}>
+      <body className={`${dmSans.variable} font-sans bg-warm text-ink antialiased leading-relaxed`}>
         {children}
       </body>
     </html>

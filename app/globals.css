@@ -3,21 +3,133 @@
 @tailwind utilities;
 
 :root {
-  --background: #fff8f3;
-  --foreground: #0f172b;
+  /* Igralište primitives — source: igraliste/core/theme/app_theme.dart */
+  --ig-white: #ffffff;
+  --ig-ink-950: #0f172b;
+  --ig-slate-700: #334155;
+  --ig-slate-600: #45556c;
+  --ig-slate-500: #62748e;
+  --ig-slate-400: #90a1b9;
+  --ig-slate-200: #e2e8f0;
+  --ig-slate-100: #f1f5f9;
+  --ig-slate-50: #f8fafc;
+  --ig-indigo-700: #3d2dd9;
+  --ig-indigo-500: #4f39f6;
+  --ig-indigo-100: #e0e7ff;
+  --ig-indigo-50: #eef2ff;
+  --ig-warm-100: #ffecda;
+  --ig-warm-50: #fff8f3;
+  --ig-emerald-500: #10b981;
+  --ig-emerald-700: #15803d;
+  --ig-emerald-50: #f0fdf4;
+  --ig-amber-500: #ffb900;
+  --ig-orange-700: #c2410c;
+  --ig-orange-50: #fff7ed;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --radius-control: 0.875rem;
+  --radius-card: 1.125rem;
+  --radius-panel: 1.75rem;
+  --shadow-card: 0 2px 8px rgba(15, 23, 43, 0.04);
+  --shadow-lift: 0 24px 60px -28px rgba(15, 23, 43, 0.38);
+
+  /* Semantic layer */
+  --color-background: var(--ig-warm-50);
+  --color-surface: var(--ig-white);
+  --color-field: var(--ig-slate-50);
+  --color-text: var(--ig-ink-950);
+  --color-text-muted: var(--ig-slate-500);
+  --color-text-subtle: var(--ig-slate-400);
+  --color-label: var(--ig-slate-600);
+  --color-border: var(--ig-slate-100);
+  --color-primary: var(--ig-indigo-500);
+  --color-primary-deep: var(--ig-indigo-700);
+  --color-primary-soft: var(--ig-indigo-50);
+
+  /* Channel companions let Tailwind apply alpha without breaking token links. */
+  --color-background-rgb: 255 248 243;
+  --color-surface-rgb: 255 255 255;
+  --color-field-rgb: 248 250 252;
+  --color-text-rgb: 15 23 43;
+  --color-text-muted-rgb: 98 116 142;
+  --color-text-subtle-rgb: 144 161 185;
+  --color-label-rgb: 69 85 108;
+  --color-border-rgb: 241 245 249;
+  --color-primary-rgb: 79 57 246;
+  --color-primary-deep-rgb: 61 45 217;
+  --color-primary-soft-rgb: 238 242 255;
+  --color-primary-border-rgb: 224 231 255;
+  --color-primary-label-rgb: 67 45 215;
+  --color-live-rgb: 255 185 0;
+  --color-success-rgb: 16 185 129;
+  --color-success-strong-rgb: 21 128 61;
+  --color-success-soft-rgb: 240 253 244;
+  --color-sport-strong-rgb: 194 65 12;
+  --color-sport-soft-rgb: 255 247 237;
+
+  /* Component layer */
+  --card-bg: var(--color-surface);
+  --card-border: var(--color-border);
+  --card-radius: var(--radius-card);
+  --card-shadow: var(--shadow-card);
+  --button-bg: var(--color-primary);
+  --button-bg-hover: var(--color-primary-deep);
+  --button-fg: var(--ig-white);
+  --button-radius: 0.75rem;
+  --focus-ring: var(--color-primary);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
+  min-height: 100vh;
+  color: var(--color-text);
+  background:
+    radial-gradient(circle at 8% 3%, rgba(255, 236, 218, 0.9), transparent 24rem),
+    var(--color-background);
   overflow-x: clip;
+}
+
+::selection {
+  color: var(--ig-white);
+  background: var(--color-primary);
 }
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid #4f39f6;
-  outline-offset: 2px;
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
   border-radius: 8px;
+}
+
+.hero-shell {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.84), rgba(255, 236, 218, 0.8)),
+    var(--ig-warm-50);
+  box-shadow: var(--shadow-lift);
+}
+
+.hero-glow {
+  position: absolute;
+  width: 32rem;
+  height: 32rem;
+  top: -18rem;
+  left: 34%;
+  border-radius: 999px;
+  background: rgba(79, 57, 246, 0.1);
+  filter: blur(4rem);
+}
+
+.dot-grid {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.65) 1.2px, transparent 1.4px);
+  background-size: 22px 22px;
 }
 
 /* Sve animacije samo kada korisnik ne traži smanjeno kretanje. */
@@ -43,7 +155,7 @@ button:focus-visible {
   }
 
   .anim-marquee {
-    animation: marquee 36s linear infinite;
+    animation: marquee 42s linear infinite;
   }
   @keyframes marquee {
     from { transform: translateX(0); }

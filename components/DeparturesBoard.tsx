@@ -2,11 +2,11 @@ import { board, categories } from '@/content/copy'
 
 export default function DeparturesBoard() {
   return (
-    <div className="mt-24 overflow-hidden rounded-[26px] bg-ink p-6 pb-[18px] text-slate-50 shadow-[0_30px_60px_-30px_rgba(15,23,43,0.5)] max-md:mt-[72px] md:px-[34px] md:pt-[34px]">
+    <div className="overflow-hidden rounded-[28px] bg-ink p-6 pb-[18px] text-slate-50 shadow-[0_30px_60px_-30px_rgba(15,23,43,0.5)] md:px-[34px] md:pt-[34px]">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-50/15 pb-4">
         <span className="text-[13px] font-extrabold uppercase tracking-[0.22em]">{board.title}</span>
         <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-ink-3">
-          <span className="anim-pulse-dot h-2 w-2 rounded-full bg-[#FFB900]" />
+          <span className="anim-pulse-dot h-2 w-2 rounded-full bg-sunny" />
           {board.live}
         </span>
       </div>

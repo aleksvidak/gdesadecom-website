@@ -34,7 +34,7 @@ export const categories: Record<CategoryKey, Category> = {
   umetnost: { label: 'Umetnost', bg: '#FAF5FF', fg: '#7E22CE', dot: '#A855F7' },
   edukacija: { label: 'Edukacija', bg: '#EFF6FF', fg: '#1D4ED8', dot: '#3B82F6' },
   igraonice: { label: 'Igraonice', bg: '#FDF2F8', fg: '#BE185D', dot: '#EC4899' },
-  outdoor: { label: 'Outdoor', bg: '#F0FDF4', fg: '#15803D', dot: '#22C55E' },
+  outdoor: { label: 'Aktivnosti u prirodi', bg: '#F0FDF4', fg: '#15803D', dot: '#22C55E' },
   kampovi: { label: 'Kampovi', bg: '#FFFBEB', fg: '#B45309', dot: '#F59E0B' },
   rodjendani: { label: 'Rođendani', bg: '#FDF4FF', fg: '#A21CAF', dot: '#D946EF' },
   muzika: { label: 'Muzika i ples', bg: '#F0FDFA', fg: '#0F766E', dot: '#14B8A6' },
@@ -44,13 +44,19 @@ export const categories: Record<CategoryKey, Category> = {
 
 export const nav = {
   brand: 'Gde sa decom?',
+  howItWorks: 'Kako radi',
+  activities: 'Aktivnosti',
   privacy: 'Privatnost',
+  app: 'Aplikacija',
 }
 
 export const hero = {
   /** naslov je razdvojen da bi "?" mogao da bude u brend indigo boji */
+  eyebrow: 'Ideje za aktivnosti',
   titleLead: 'Gde sa decom',
   titleMark: '?',
+  intro:
+    'Sve aktivnosti za decu na jednom mestu — prema uzrastu, vremenu i kraju grada. Manje traženja, više vremena zajedno.',
   tabs: {
     sada: 'Sada',
     danas: 'Danas',
@@ -58,6 +64,44 @@ export const hero = {
   },
   tabsAriaLabel: 'Kada',
   soon: 'Igralište · uskoro na App Store',
+  photoBadge: 'Nova ideja je blizu',
+  photoCaption: 'Velike avanture počinju jednim malim planom.',
+  visualCardKicker: 'Predlog za danas',
+  visualCardTitle: 'Kreativna radionica',
+  proof: ['Pretraga po uzrastu', 'Aktivnosti u vašem kraju', 'Direktna poruka organizatoru'],
+}
+
+export const howItWorks = {
+  kicker: 'Kako radi',
+  title: 'Od pitanja do plana za tri laka koraka.',
+  intro: 'Igralište pretvara beskrajno pretraživanje u nekoliko jasnih, korisnih predloga za vašu porodicu.',
+  steps: [
+    {
+      icon: 'search' as const,
+      tone: 'bg-indigo-50 text-indigo',
+      title: 'Recite šta tražite',
+      desc: 'Izaberite vreme, uzrast i deo grada — bez komplikovanih filtera.',
+    },
+    {
+      icon: 'spark' as const,
+      tone: 'bg-sport-50 text-sport-700',
+      title: 'Pronađite pravu ideju',
+      desc: 'Uporedite aktivnosti, termine i detalje koji su roditeljima zaista važni.',
+    },
+    {
+      icon: 'message' as const,
+      tone: 'bg-success-50 text-success-700',
+      title: 'Dogovorite se porukom',
+      desc: 'Javite se organizatoru direktno, bez traženja broja i telefonskih poziva.',
+    },
+  ],
+}
+
+export const spotlight = {
+  kicker: 'Jedan dan, mnogo mogućnosti',
+  title: 'Plan koji raste zajedno sa detetom.',
+  desc: 'Od prve radionice do sporta i nauke — pretražite ponudu prema interesovanju i pronađite ono što odgovara vašoj porodici.',
+  categories: ['outdoor', 'umetnost', 'sport', 'nauka'] satisfies CategoryKey[],
 }
 
 export type AnswerMode = 'sada' | 'danas' | 'vikend'
@@ -81,7 +125,7 @@ export const answers: Record<AnswerMode, Answer[]> = {
       line: 'Sunčan dan? Pravo vreme za avanturu napolju.',
       title: 'Avantura park',
       meta: 'ceo dan',
-      catLabel: 'Outdoor',
+      catLabel: 'Aktivnosti u prirodi',
       ageTag: '3–10 god',
       catKey: 'outdoor',
     },
@@ -97,7 +141,7 @@ export const answers: Record<AnswerMode, Answer[]> = {
   danas: [
     {
       line: 'Kiša popodne? Imamo plan B.',
-      title: 'Keramika za male ruke',
+      title: 'Keramika za malce',
       meta: 'subotom · 16:00',
       catLabel: 'Umetnost',
       ageTag: '4–7 god',
@@ -146,7 +190,7 @@ export const board = {
   live: 'u aplikaciji — uživo',
   rows: [
     { time: '10:00', name: 'Mala škola plivanja', catLabel: 'Vodene aktivnosti', catKey: 'vodene', meta: '4–7 god' },
-    { time: '11:30', name: 'Fudbalić subotom', catLabel: 'Sport', catKey: 'sport', meta: '5–9 god' },
+    { time: '11:30', name: 'Fudbal subotom', catLabel: 'Sport', catKey: 'sport', meta: '5–9 god' },
     { time: '12:00', name: 'Mačak u čizmama', catLabel: 'Dešavanja', catKey: 'kampovi', meta: '3+ god' },
     { time: '16:00', name: 'Keramika za male ruke', catLabel: 'Umetnost', catKey: 'umetnost', meta: '4–7 god' },
     { time: '17:30', name: 'Mali naučnici: vulkani', catLabel: 'Nauka', catKey: 'nauka', meta: '6–10 god' },

@@ -97,7 +97,7 @@ export default function AnswerMachine() {
   const a = answers[mode][idx]
 
   return (
-    <div className="mt-11 max-w-[640px]">
+    <div className="mt-8 max-w-[610px] sm:mt-9">
       <div className="flex flex-wrap gap-2" role="group" aria-label={hero.tabsAriaLabel}>
         {MODES.map((m) => (
           <button
@@ -105,10 +105,10 @@ export default function AnswerMachine() {
             type="button"
             aria-pressed={mode === m}
             onClick={() => mode !== m && swapTo(m, 0)}
-            className={`cursor-pointer rounded-full border-[1.5px] px-5 py-[11px] text-sm font-bold motion-safe:transition-all ${
+            className={`cursor-pointer rounded-full border px-[18px] py-2.5 text-[13px] font-bold motion-safe:transition-all ${
               mode === m
-                ? 'border-ink bg-ink text-warm'
-                : 'border-ink/15 bg-transparent text-label hover:border-ink hover:text-ink'
+                ? 'border-indigo bg-indigo text-white shadow-[0_8px_18px_-10px_rgba(79,57,246,0.8)]'
+                : 'border-ink/10 bg-white/[0.65] text-label hover:border-indigo/30 hover:bg-white hover:text-ink'
             }`}
           >
             {hero.tabs[m]}
@@ -122,12 +122,12 @@ export default function AnswerMachine() {
           fading ? 'translate-y-1.5 opacity-0' : 'opacity-100'
         }`}
       >
-        <p className="text-[clamp(19px,2.4vw,26px)] font-semibold leading-[1.35] tracking-[-0.01em] text-ink">
-          <span className="shadow-[inset_0_-0.55em_0_#EEF2FF]">{a.line}</span>
+        <p className="text-[clamp(18px,2vw,23px)] font-bold leading-[1.35] tracking-[-0.015em] text-ink">
+          <span className="shadow-[inset_0_-0.5em_0_var(--color-primary-soft)]">{a.line}</span>
         </p>
 
         {/* Kartica = DS list row: white / radius 18 / hairline / dot-grid placeholder thumb */}
-        <div className="mt-[18px] flex w-full max-w-[400px] gap-3 rounded-[18px] border border-hairline bg-white p-3 shadow-[0_1px_3px_rgba(15,23,43,0.03)]">
+        <div className="mt-[18px] flex w-full max-w-[430px] gap-3 rounded-[18px] border border-hairline bg-white/90 p-3 shadow-[0_14px_30px_-24px_rgba(15,23,43,0.35)] backdrop-blur">
           <span className="relative block h-[88px] w-[88px] shrink-0 overflow-hidden rounded-[14px] bg-warm">
             <span
               className="absolute inset-0"
@@ -144,7 +144,7 @@ export default function AnswerMachine() {
             <span className="text-xs font-bold text-indigo">{a.catLabel}</span>
             <span className="mt-1 truncate text-sm font-bold text-ink">{a.title}</span>
             <span className="mt-2 flex items-center justify-between gap-2">
-              <span className="inline-flex rounded-[10px] border border-[#E0E7FF] bg-indigo-50 px-2.5 py-1 text-xs font-bold leading-4 text-[#432DD7]">
+              <span className="inline-flex rounded-[10px] border border-indigo-100 bg-indigo-50 px-2.5 py-1 text-xs font-bold leading-4 text-indigo-600">
                 {a.ageTag}
               </span>
               <span className="truncate text-xs text-ink-2">{a.meta}</span>
