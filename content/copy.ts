@@ -79,15 +79,15 @@ export const answers: Record<AnswerMode, Answer[]> = {
   sada: [
     {
       line: 'Sunčan dan? Pravo vreme za avanturu napolju.',
-      title: 'Avantura park Košutnjak',
-      meta: 'Košutnjak · 3–10 god',
+      title: 'Avantura park',
+      meta: 'ceo dan · 3–10 god',
       catShort: 'OUT',
       catKey: 'outdoor',
     },
     {
       line: 'Do ručka ima taman vremena za igraonicu.',
       title: 'Igraonica Žirafa',
-      meta: 'Zvezdara · 2–6 god',
+      meta: 'svaki dan · 2–6 god',
       catShort: 'IGR',
       catKey: 'igraonice',
     },
@@ -96,14 +96,14 @@ export const answers: Record<AnswerMode, Answer[]> = {
     {
       line: 'Kiša popodne? Imamo plan B.',
       title: 'Keramika za male ruke',
-      meta: 'Vračar · 16:00 · 4–7 god',
+      meta: '16:00 · 4–7 god',
       catShort: 'UME',
       catKey: 'umetnost',
     },
     {
       line: 'Popodne za male naučnike — prave se vulkani.',
       title: 'Naučna radionica: vulkani',
-      meta: 'Dorćol · 17:30 · 6–10 god',
+      meta: '17:30 · 6–10 god',
       catShort: 'NAU',
       catKey: 'nauka',
     },
@@ -119,7 +119,7 @@ export const answers: Record<AnswerMode, Answer[]> = {
     {
       line: 'Veliki dan se bliži? Rođendaonice čekaju.',
       title: 'Rođendan u igraonici Zmajče',
-      meta: 'Novi Beograd · do 12 dece',
+      meta: 'vikendom · do 12 dece',
       catShort: 'ROĐ',
       catKey: 'rodjendani',
     },
@@ -139,12 +139,12 @@ export const board = {
   title: 'Aktivnosti u subotu',
   live: 'u aplikaciji — uživo',
   rows: [
-    { time: '10:00', name: 'Mala škola plivanja', catLabel: 'Vodene aktivnosti', catKey: 'vodene', meta: '4–7 god · Banjica' },
-    { time: '11:30', name: 'Fudbalić subotom', catLabel: 'Sport', catKey: 'sport', meta: '5–9 god · Ada Ciganlija' },
-    { time: '12:00', name: 'Mačak u čizmama', catLabel: 'Dešavanja', catKey: 'kampovi', meta: '3+ god · Zemun' },
-    { time: '16:00', name: 'Keramika za male ruke', catLabel: 'Umetnost', catKey: 'umetnost', meta: '4–7 god · Vračar' },
-    { time: '17:30', name: 'Mali naučnici: vulkani', catLabel: 'Nauka', catKey: 'nauka', meta: '6–10 god · Dorćol' },
-    { time: '18:00', name: 'Ritmika i ples', catLabel: 'Muzika i ples', catKey: 'muzika', meta: '3–6 god · Voždovac' },
+    { time: '10:00', name: 'Mala škola plivanja', catLabel: 'Vodene aktivnosti', catKey: 'vodene', meta: '4–7 god · bazen' },
+    { time: '11:30', name: 'Fudbalić subotom', catLabel: 'Sport', catKey: 'sport', meta: '5–9 god · teren' },
+    { time: '12:00', name: 'Mačak u čizmama', catLabel: 'Dešavanja', catKey: 'kampovi', meta: '3+ god · pozorište' },
+    { time: '16:00', name: 'Keramika za male ruke', catLabel: 'Umetnost', catKey: 'umetnost', meta: '4–7 god · atelje' },
+    { time: '17:30', name: 'Mali naučnici: vulkani', catLabel: 'Nauka', catKey: 'nauka', meta: '6–10 god · laboratorija' },
+    { time: '18:00', name: 'Ritmika i ples', catLabel: 'Muzika i ples', catKey: 'muzika', meta: '3–6 god · plesna sala' },
   ] satisfies BoardRow[],
   footnote: 'Primer jednog dana — pravi raspored stiže sa aplikacijom Igralište.',
 }
