@@ -40,9 +40,8 @@ export default function PrivacyPage() {
               <h2>2. Podaci koje prikupljamo</h2>
               <h3>2.1 Podaci koje vi dajete</h3>
               <ul className="list-disc space-y-1 pl-6">
-                <li>Email adresa i lozinka pri registraciji</li>
+                <li>Email adresa pri registraciji</li>
                 <li>Ime i prezime</li>
-                <li>Informacije o deci (ime, datum rođenja, pol) — opciono</li>
                 <li>Informacije o organizaciji za pružaoce usluga</li>
               </ul>
               <h3>2.2 Automatski prikupljeni podaci</h3>
@@ -101,8 +100,7 @@ export default function PrivacyPage() {
             <section>
               <h2>7. Deca</h2>
               <p>
-                Aplikacija je namenjena roditeljima. Direktno ne prikupljamo podatke od dece mlađe od
-                13 godina bez roditeljske saglasnosti.
+                Aplikacija je namenjena roditeljima. Ne prikupljamo podatke o deci.
               </p>
             </section>
 
