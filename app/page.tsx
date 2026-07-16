@@ -1,6 +1,6 @@
+import Image from 'next/image'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
-import PinMark from '@/components/PinMark'
 import AnswerMachine from '@/components/AnswerMachine'
 import DeparturesBoard from '@/components/DeparturesBoard'
 import CategoryMarquee from '@/components/CategoryMarquee'
@@ -47,11 +47,7 @@ export default function HomePage() {
       <header className="relative pb-10 pt-[84px] max-md:pt-14">
         <Znaci />
         <div className="mx-auto max-w-[1160px] px-7">
-          <div className="anim-rise anim-d1 inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.14em] text-label">
-            <span className="h-2 w-2 rounded-full bg-[#FFB900]" />
-            {hero.kicker}
-          </div>
-          <h1 className="anim-rise anim-d2 mt-[18px] text-balance text-[clamp(58px,9.2vw,124px)] font-black leading-[0.98] tracking-[-0.045em]">
+          <h1 className="anim-rise anim-d2 text-balance text-[clamp(58px,9.2vw,124px)] font-black leading-[0.98] tracking-[-0.045em]">
             {hero.titleLead}
             <span className="inline-block text-indigo">{hero.titleMark}</span>
           </h1>
@@ -63,7 +59,6 @@ export default function HomePage() {
               <span className="h-[7px] w-[7px] rounded-full bg-[#10B981]" />
               {hero.soon}
             </span>
-            <span className="text-[13px] text-ink-2">{hero.note}</span>
           </div>
         </div>
       </header>
@@ -109,9 +104,14 @@ export default function HomePage() {
             <div className="relative flex flex-row items-center justify-center gap-4 border-t-2 border-dashed border-white/45 p-5 md:flex-col md:gap-2.5 md:border-l-2 md:border-t-0 md:px-[18px] md:py-7">
               <span className="absolute -top-[19px] left-[-19px] hidden h-[34px] w-[34px] rounded-full bg-warm md:block" />
               <span className="absolute -bottom-[19px] left-[-19px] hidden h-[34px] w-[34px] rounded-full bg-warm md:block" />
-              <span className="flex h-[52px] w-[52px] items-center justify-center rounded-2xl border border-white/30 bg-white/15">
-                <PinMark size={26} stroke={2} />
-              </span>
+              <Image
+                src="/igraliste-icon.png"
+                alt=""
+                aria-hidden="true"
+                width={52}
+                height={52}
+                className="rounded-2xl border border-white/30 shadow-[0_6px_16px_rgba(15,23,43,0.2)]"
+              />
               <span className="text-center text-[11px] font-extrabold uppercase tracking-[0.2em] text-white/85">
                 {ticket.stubPlatform}
               </span>

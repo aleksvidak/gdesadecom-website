@@ -48,7 +48,6 @@ export const nav = {
 }
 
 export const hero = {
-  kicker: 'Beograd · za roditelje',
   /** naslov je razdvojen da bi "?" mogao da bude u brend indigo boji */
   titleLead: 'Gde sa decom',
   titleMark: '?',
@@ -61,7 +60,6 @@ export const hero = {
   /** mala oznaka na kartici odgovora — jasno kaže da je sadržaj ilustrativan */
   primerTag: 'primer',
   soon: 'Igralište · uskoro na App Store',
-  note: 'Aplikacija koja odgovara na ovo pitanje — svakog dana.',
 }
 
 export type AnswerMode = 'sada' | 'danas' | 'vikend'
@@ -96,7 +94,7 @@ export const answers: Record<AnswerMode, Answer[]> = {
   ],
   danas: [
     {
-      line: 'Kiša popodne? Imamo plan B pod krovom.',
+      line: 'Kiša popodne? Imamo plan B.',
       title: 'Keramika za male ruke',
       meta: 'Vračar · 16:00 · 4–7 god',
       catShort: 'UME',
@@ -138,7 +136,7 @@ export interface BoardRow {
 }
 
 export const board = {
-  title: 'Tabla polazaka · jedna subota',
+  title: 'Aktivnosti u subotu',
   live: 'u aplikaciji — uživo',
   rows: [
     { time: '10:00', name: 'Mala škola plivanja', catLabel: 'Vodene aktivnosti', catKey: 'vodene', meta: '4–7 god · Banjica' },
@@ -178,7 +176,7 @@ export const manifesto = {
 export const ticket = {
   kicker: 'Vaša ulaznica',
   title: 'Igralište — aplikacija platforme Gde sa decom?',
-  desc: 'Vaš džepni vodič kroz svet dečjih aktivnosti: predlozi prema uzrastu, vremenu i kraju grada, i direktna poruka organizatoru.',
+  desc: 'Vaš džepni vodič kroz svet dečijih aktivnosti: predlozi prema uzrastu, vremenu i kraju grada, i direktna poruka organizatoru.',
   stubPlatform: 'iOS · App Store',
   stubSoon: 'Uskoro',
 }
