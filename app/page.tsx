@@ -84,12 +84,12 @@ export default function HomePage() {
               <div className="relative mx-auto w-full max-w-[570px] pb-0 sm:pb-20 lg:pb-12">
                 <div className="relative min-h-[430px] overflow-hidden rounded-[30px] bg-indigo sm:min-h-[560px] sm:rounded-[36px]">
                   <Image
-                    src="/images/family-discovery-illustration.webp"
+                    src="/images/family-discovery-portrait.webp"
                     alt="Roditelj sa dvoje dece na putu ka sportskim, umetničkim i naučnim aktivnostima"
                     fill
                     priority
                     sizes="(max-width: 1024px) 92vw, 46vw"
-                    className="object-cover object-[68%_center]"
+                    className="object-cover object-bottom"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent" />
                   <DecorativeMarks />
