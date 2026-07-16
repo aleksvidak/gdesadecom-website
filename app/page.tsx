@@ -6,7 +6,11 @@ import DeparturesBoard from '@/components/DeparturesBoard'
 import CategoryMarquee from '@/components/CategoryMarquee'
 import { categories, hero, manifesto, ticket } from '@/content/copy'
 
-/** Lebdeći „znak“ simboli (vrtić-motiv) — čisto dekorativni. */
+/**
+ * Lebdeći „znak" simboli (vrtić-motiv) — čisto dekorativni.
+ * Sidre se u desnoj koloni SADRŽAJNOG kontejnera (ne viewporta), da na
+ * širokim ekranima ne beže od naslova niti se zavlače iza „?".
+ */
 function Znaci() {
   const common = {
     fill: 'none',
@@ -17,25 +21,25 @@ function Znaci() {
     'aria-hidden': true,
   } as const
   return (
-    <>
-      <svg className="anim-bob pointer-events-none absolute right-[12%] top-[70px] w-[46px] text-[#F59E0B] opacity-75 [animation-delay:0.3s]" viewBox="0 0 24 24" {...common}>
+    <div className="pointer-events-none absolute inset-0 hidden md:block">
+      <svg className="anim-bob absolute right-10 top-2 w-14 text-[#F59E0B] opacity-75 [animation-delay:0.3s]" viewBox="0 0 24 24" {...common}>
         <circle cx="12" cy="12" r="4.5" />
         <path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M5.2 18.8l1.7-1.7M17.1 6.9l1.7-1.7" />
       </svg>
-      <svg className="anim-bob pointer-events-none absolute right-[5%] top-[210px] w-10 text-[#EC4899] opacity-70 [animation-delay:1.2s]" viewBox="0 0 24 24" {...common}>
+      <svg className="anim-bob absolute right-48 top-36 w-11 text-[#06B6D4] opacity-70 [animation-delay:1.8s]" viewBox="0 0 24 24" {...common}>
+        <path d="M3 15h18l-3 5H6Z" />
+        <path d="M12 4v11M12 4l6 9M12 4 6 13" />
+      </svg>
+      <svg className="anim-bob absolute right-6 top-[290px] w-12 text-[#EC4899] opacity-70 [animation-delay:1.2s]" viewBox="0 0 24 24" {...common}>
         <path d="M12 2 20 12 12 22 4 12Z" />
         <path d="M12 2v20M4 12h16" />
         <path d="M12 22c0 0-1 3-4 3" />
       </svg>
-      <svg className="anim-bob pointer-events-none absolute right-[16%] top-[360px] w-[38px] text-[#22C55E] opacity-70 [animation-delay:0.7s]" viewBox="0 0 24 24" {...common}>
+      <svg className="anim-bob absolute right-40 top-[430px] w-10 text-[#22C55E] opacity-70 [animation-delay:0.7s]" viewBox="0 0 24 24" {...common}>
         <circle cx="12" cy="12" r="9" />
         <path d="M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18M3.5 9h17M3.5 15h17" />
       </svg>
-      <svg className="anim-bob pointer-events-none absolute right-[28%] top-[120px] w-[34px] text-[#06B6D4] opacity-65 [animation-delay:1.8s]" viewBox="0 0 24 24" {...common}>
-        <path d="M3 15h18l-3 5H6Z" />
-        <path d="M12 4v11M12 4l6 9M12 4 6 13" />
-      </svg>
-    </>
+    </div>
   )
 }
 
@@ -44,9 +48,9 @@ export default function HomePage() {
     <>
       <Header />
 
-      <header className="relative pb-10 pt-[84px] max-md:pt-14">
-        <Znaci />
-        <div className="mx-auto max-w-[1160px] px-7">
+      <header className="pb-10 pt-[84px] max-md:pt-14">
+        <div className="relative mx-auto max-w-[1160px] px-7">
+          <Znaci />
           <h1 className="anim-rise anim-d2 text-balance text-[clamp(58px,9.2vw,124px)] font-black leading-[0.98] tracking-[-0.045em]">
             {hero.titleLead}
             <span className="inline-block text-indigo">{hero.titleMark}</span>

@@ -57,8 +57,6 @@ export const hero = {
     vikend: 'Za vikend',
   },
   tabsAriaLabel: 'Kada',
-  /** mala oznaka na kartici odgovora — jasno kaže da je sadržaj ilustrativan */
-  primerTag: 'primer',
   soon: 'Igralište · uskoro na App Store',
 }
 
@@ -68,10 +66,12 @@ export interface Answer {
   /** topla rečenica-odgovor; bez tvrdnji o trenutnom vremenu/danu */
   line: string
   title: string
-  /** kraj grada · termin · uzrast — bez izmišljenih kilometara i "slobodnih termina" */
+  /** termin · uzrast — bez izmišljenih kilometara i "slobodnih termina" */
   meta: string
-  /** kratka oznaka kategorije na kartici (2–3 slova) */
-  catShort: string
+  /** oznaka kategorije na kartici (gornja linija, kao org na pravoj kartici) */
+  catLabel: string
+  /** uzrast za indigo tag (kao na pravoj list-row kartici) */
+  ageTag: string
   catKey: CategoryKey
 }
 
@@ -80,15 +80,17 @@ export const answers: Record<AnswerMode, Answer[]> = {
     {
       line: 'Sunčan dan? Pravo vreme za avanturu napolju.',
       title: 'Avantura park',
-      meta: 'ceo dan · 3–10 god',
-      catShort: 'OUT',
+      meta: 'ceo dan',
+      catLabel: 'Outdoor',
+      ageTag: '3–10 god',
       catKey: 'outdoor',
     },
     {
       line: 'Do ručka ima taman vremena za igraonicu.',
       title: 'Igraonica Žirafa',
-      meta: 'svaki dan · 2–6 god',
-      catShort: 'IGR',
+      meta: 'svaki dan',
+      catLabel: 'Igraonice',
+      ageTag: '2–6 god',
       catKey: 'igraonice',
     },
   ],
@@ -96,15 +98,17 @@ export const answers: Record<AnswerMode, Answer[]> = {
     {
       line: 'Kiša popodne? Imamo plan B.',
       title: 'Keramika za male ruke',
-      meta: '16:00 · 4–7 god',
-      catShort: 'UME',
+      meta: 'subotom · 16:00',
+      catLabel: 'Umetnost',
+      ageTag: '4–7 god',
       catKey: 'umetnost',
     },
     {
       line: 'Popodne za male naučnike — prave se vulkani.',
       title: 'Naučna radionica: vulkani',
-      meta: '17:30 · 6–10 god',
-      catShort: 'NAU',
+      meta: 'radnim danima · 17:30',
+      catLabel: 'Nauka',
+      ageTag: '6–10 god',
       catKey: 'nauka',
     },
   ],
@@ -112,15 +116,17 @@ export const answers: Record<AnswerMode, Answer[]> = {
     {
       line: 'Nedelja rešena: predstava, pa sladoled.',
       title: 'Predstava: Mačak u čizmama',
-      meta: 'nedelja · 17:00 · 3+ god',
-      catShort: 'DEŠ',
+      meta: 'nedelja · 17:00',
+      catLabel: 'Dešavanja',
+      ageTag: '3+ god',
       catKey: 'kampovi',
     },
     {
       line: 'Veliki dan se bliži? Rođendaonice čekaju.',
       title: 'Rođendan u igraonici Zmajče',
       meta: 'vikendom · do 12 dece',
-      catShort: 'ROĐ',
+      catLabel: 'Rođendani',
+      ageTag: '2–10 god',
       catKey: 'rodjendani',
     },
   ],
