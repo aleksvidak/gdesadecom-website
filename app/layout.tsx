@@ -1,12 +1,11 @@
 import type { Metadata } from 'next'
-import { Nunito } from 'next/font/google'
+import { Inter } from 'next/font/google'
 import Script from 'next/script'
 import './globals.css'
 
-const nunito = Nunito({
+const inter = Inter({
   subsets: ['latin-ext'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-nunito',
+  variable: '--font-inter',
   display: 'swap',
 })
 
@@ -22,7 +21,7 @@ export const metadata: Metadata = {
     'aktivnosti za decu',
     'igrališta Beograd',
     'radionice za decu',
-    'dečji rođendani',
+    'dečiji rođendani',
     'sportske aktivnosti deca',
     'gde sa decom',
     'igralište app',
@@ -41,7 +40,7 @@ export const metadata: Metadata = {
         url: '/screenshots/app_map_v3.png',
         width: 1200,
         height: 630,
-        alt: 'Gde sa decom? — Platforma za dečje aktivnosti u Srbiji',
+        alt: 'Gde sa decom? — Platforma za dečije aktivnosti u Srbiji',
       },
     ],
   },
@@ -83,7 +82,7 @@ export default function RootLayout({
           `}
         </Script>
       </head>
-      <body className={`${nunito.variable} font-sans bg-[#fafafa] text-[#1a1a1a] leading-relaxed`}>
+      <body className={`${inter.variable} font-sans bg-warm text-ink antialiased leading-relaxed`}>
         {children}
       </body>
     </html>

@@ -3,11 +3,58 @@
 @tailwind utilities;
 
 :root {
-  --background: #fafafa;
-  --foreground: #1a1a1a;
+  --background: #fff8f3;
+  --foreground: #0f172b;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
+  overflow-x: clip;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #4f39f6;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* Sve animacije samo kada korisnik ne traži smanjeno kretanje. */
+@media (prefers-reduced-motion: no-preference) {
+  .anim-rise {
+    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .anim-d1 { animation-delay: 0.05s; }
+  .anim-d2 { animation-delay: 0.15s; }
+  .anim-d3 { animation-delay: 0.25s; }
+  .anim-d4 { animation-delay: 0.4s; }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .anim-bob {
+    animation: bob 6s ease-in-out infinite alternate;
+  }
+  @keyframes bob {
+    from { transform: translateY(0) rotate(-4deg); }
+    to { transform: translateY(-14px) rotate(5deg); }
+  }
+
+  .anim-marquee {
+    animation: marquee 36s linear infinite;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .anim-pulse-dot {
+    animation: pulse-dot 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.25; }
+  }
 }

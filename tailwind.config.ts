@@ -9,13 +9,21 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['var(--font-nunito)', 'Nunito', 'sans-serif'],
+        sans: ['var(--font-inter)', 'Inter', 'sans-serif'],
       },
+      // Igraliste Design System foundations (docs/agents/design-source.md u app repou)
       colors: {
-        coral: '#FF6B6B',
-        teal: '#4ECDC4',
-        yellow: '#FFE66D',
-        'warm-white': '#FAF9F7',
+        ink: '#0F172B',
+        'ink-2': '#62748E',
+        'ink-3': '#90A1B9',
+        label: '#45556C',
+        indigo: {
+          DEFAULT: '#4F39F6',
+          deep: '#3D2DD9',
+          50: '#EEF2FF',
+        },
+        warm: '#FFF8F3',
+        hairline: '#F1F5F9',
       },
     },
   },
