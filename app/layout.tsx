@@ -1,12 +1,11 @@
 import type { Metadata } from 'next'
-import { Nunito } from 'next/font/google'
+import { Inter } from 'next/font/google'
 import Script from 'next/script'
 import './globals.css'
 
-const nunito = Nunito({
+const inter = Inter({
   subsets: ['latin-ext'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-nunito',
+  variable: '--font-inter',
   display: 'swap',
 })
 
@@ -83,7 +82,7 @@ export default function RootLayout({
           `}
         </Script>
       </head>
-      <body className={`${nunito.variable} font-sans bg-[#fafafa] text-[#1a1a1a] leading-relaxed`}>
+      <body className={`${inter.variable} font-sans bg-warm text-ink antialiased leading-relaxed`}>
         {children}
       </body>
     </html>
