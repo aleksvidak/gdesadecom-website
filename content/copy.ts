@@ -139,12 +139,12 @@ export const board = {
   title: 'Aktivnosti u subotu',
   live: 'u aplikaciji — uživo',
   rows: [
-    { time: '10:00', name: 'Mala škola plivanja', catLabel: 'Vodene aktivnosti', catKey: 'vodene', meta: '4–7 god · bazen' },
-    { time: '11:30', name: 'Fudbalić subotom', catLabel: 'Sport', catKey: 'sport', meta: '5–9 god · teren' },
-    { time: '12:00', name: 'Mačak u čizmama', catLabel: 'Dešavanja', catKey: 'kampovi', meta: '3+ god · pozorište' },
-    { time: '16:00', name: 'Keramika za male ruke', catLabel: 'Umetnost', catKey: 'umetnost', meta: '4–7 god · atelje' },
-    { time: '17:30', name: 'Mali naučnici: vulkani', catLabel: 'Nauka', catKey: 'nauka', meta: '6–10 god · laboratorija' },
-    { time: '18:00', name: 'Ritmika i ples', catLabel: 'Muzika i ples', catKey: 'muzika', meta: '3–6 god · plesna sala' },
+    { time: '10:00', name: 'Mala škola plivanja', catLabel: 'Vodene aktivnosti', catKey: 'vodene', meta: '4–7 god' },
+    { time: '11:30', name: 'Fudbalić subotom', catLabel: 'Sport', catKey: 'sport', meta: '5–9 god' },
+    { time: '12:00', name: 'Mačak u čizmama', catLabel: 'Dešavanja', catKey: 'kampovi', meta: '3+ god' },
+    { time: '16:00', name: 'Keramika za male ruke', catLabel: 'Umetnost', catKey: 'umetnost', meta: '4–7 god' },
+    { time: '17:30', name: 'Mali naučnici: vulkani', catLabel: 'Nauka', catKey: 'nauka', meta: '6–10 god' },
+    { time: '18:00', name: 'Ritmika i ples', catLabel: 'Muzika i ples', catKey: 'muzika', meta: '3–6 god' },
   ] satisfies BoardRow[],
   footnote: 'Primer jednog dana — pravi raspored stiže sa aplikacijom Igralište.',
 }
