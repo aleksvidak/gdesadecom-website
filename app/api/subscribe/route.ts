@@ -13,6 +13,28 @@ function redisFromEnv(): Redis | null {
   return new Redis({ url, token })
 }
 
+/** Obaveštenje vlasniku o novoj prijavi — no-op dok RESEND_API_KEY i WAITLIST_NOTIFY_TO nisu podešeni. */
+async function notifyNewSignup(email: string) {
+  const apiKey = process.env.RESEND_API_KEY
+  const to = process.env.WAITLIST_NOTIFY_TO
+  if (!apiKey || !to) return
+  try {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from: process.env.WAITLIST_NOTIFY_FROM ?? 'Igralište <onboarding@resend.dev>',
+        to: [to],
+        subject: `Nova prijava na listu čekanja: ${email}`,
+        text: `Nova prijava na listu čekanja za Igralište:\n\n${email}\n${new Date().toISOString()}`,
+      }),
+    })
+    if (!res.ok) console.error('subscribe: notify email failed', res.status, await res.text())
+  } catch (err) {
+    console.error('subscribe: notify email failed', err)
+  }
+}
+
 export async function POST(request: Request) {
   let body: { email?: unknown; website?: unknown }
   try {
@@ -37,13 +59,17 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: 'server' }, { status: 500 })
   }
 
+  let added: number | null
   try {
-    // NX: prva prijava određuje timestamp, ponovna prijava ne menja ništa.
-    await redis.zadd(WAITLIST_KEY, { nx: true }, { score: Date.now(), member: email })
+    // NX: prva prijava određuje timestamp, ponovna prijava ne menja ništa (i vraća 0).
+    added = await redis.zadd(WAITLIST_KEY, { nx: true }, { score: Date.now(), member: email })
   } catch (err) {
     console.error('subscribe: redis write failed', err)
     return NextResponse.json({ ok: false, error: 'server' }, { status: 500 })
   }
+
+  // Obaveštenje samo za nove prijave; neuspeh slanja ne sme da obori prijavu.
+  if (added) await notifyNewSignup(email)
 
   return NextResponse.json({ ok: true })
 }
