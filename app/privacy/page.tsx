@@ -23,7 +23,7 @@ export default function PrivacyPage() {
             <h1 className="mb-4 text-[clamp(36px,6vw,54px)] font-black leading-none tracking-[-0.045em] text-ink">
               Politika privatnosti
             </h1>
-            <p className="text-sm font-medium text-ink-3">Poslednja izmena: Februar 2026</p>
+            <p className="text-sm font-medium text-ink-3">Poslednja izmena: Jul 2026</p>
           </header>
 
           <div className="space-y-9 text-[15px] leading-[1.72] text-ink-2 [&_h2]:mb-3 [&_h2]:text-xl [&_h2]:font-extrabold [&_h2]:tracking-[-0.02em] [&_h2]:text-ink [&_h3]:mb-2 [&_h3]:mt-4 [&_h3]:font-bold [&_h3]:text-ink [&_li::marker]:text-indigo [&_strong]:font-bold [&_strong]:text-ink">
@@ -41,6 +41,11 @@ export default function PrivacyPage() {
               <h3>2.1 Podaci koje vi dajete</h3>
               <ul className="list-disc space-y-1 pl-6">
                 <li>Email adresa pri registraciji</li>
+                <li>
+                  Email adresa ako se na sajtu prijavite za obaveštenje o dostupnosti aplikacije —
+                  koristimo je isključivo za to obaveštenje i možete zatražiti brisanje u svakom
+                  trenutku
+                </li>
                 <li>Ime i prezime</li>
                 <li>Informacije o organizaciji za pružaoce usluga</li>
               </ul>

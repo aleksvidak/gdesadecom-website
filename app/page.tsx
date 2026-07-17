@@ -4,6 +4,7 @@ import Footer from '@/components/Footer'
 import AnswerMachine from '@/components/AnswerMachine'
 import DeparturesBoard from '@/components/DeparturesBoard'
 import CategoryMarquee from '@/components/CategoryMarquee'
+import NotifyForm from '@/components/NotifyForm'
 import { categories, hero, howItWorks, manifesto, spotlight, ticket } from '@/content/copy'
 
 function StepIcon({ name }: { name: 'search' | 'spark' | 'message' }) {
@@ -213,6 +214,7 @@ export default function HomePage() {
                 <p className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-white/70">{ticket.kicker}</p>
                 <h2 className="mt-3 max-w-[650px] text-[clamp(28px,4vw,44px)] font-black leading-[1.05] tracking-[-0.04em]">{ticket.title}</h2>
                 <p className="mt-5 max-w-[620px] text-[16px] leading-[1.65] text-white/[0.82]">{ticket.desc}</p>
+                <NotifyForm />
               </div>
             </div>
             <div className="relative flex items-center gap-4 border-t-2 border-dashed border-white/[0.35] bg-indigo-deep/[0.35] px-7 py-7 md:flex-col md:justify-center md:border-l-2 md:border-t-0">

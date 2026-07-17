@@ -231,6 +231,18 @@ export const ticket = {
   stubSoon: 'Uskoro',
 }
 
+export const notify = {
+  title: 'Budite prvi koji će saznati kada aplikacija bude dostupna.',
+  placeholder: 'Vaša email adresa',
+  button: 'Obavesti me',
+  sending: 'Slanje…',
+  success: 'Hvala! Javićemo vam se čim Igralište bude dostupno.',
+  errorInvalid: 'Unesite ispravnu email adresu.',
+  errorGeneric: 'Nešto nije u redu. Pokušajte ponovo za koji minut.',
+  privacyNote: 'Vašu adresu koristimo samo za ovo obaveštenje.',
+  privacyLink: 'Politika privatnosti',
+}
+
 export const footer = {
   privacy: 'Politika privatnosti',
   contact: 'Kontakt',
